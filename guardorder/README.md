@@ -60,8 +60,13 @@ the guard is missing in that function, or it comes later. `the guard is outside
 the transaction` means the guard is not between the begin and the commit that
 contain the action.
 
-An empty result means either the order is fine, or the guard text is not in the
-file. Those two are not the same. Check that your rule text actually appears.
+An empty result on one file means either the order is fine, or the guard text
+is not in the file. Those two are not the same. Check that your rule text
+actually appears.
+
+A folder run names each file where none of the guards appear, even as text:
+`path: the rule did not apply`. That line is not a card. A file where a guard
+is present and comes first stays silent.
 
 ## A false alarm
 

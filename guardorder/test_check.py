@@ -49,6 +49,24 @@ def test_a_guard_inside_the_transaction_is_quiet():
     assert check(str(path), text, [TX]) == []
 
 
+def test_a_folder_names_a_file_the_rule_did_not_apply_to(tmp_path, capsys):
+    """A folder run names a file with no guard, and stays quiet when the guard comes first."""
+    import json
+    from guardorder.__main__ import main
+    quiet = tmp_path / "quiet.py"
+    quiet.write_text("def save():\n    confirm_session()\n    insert_row()\n")
+    absent = tmp_path / "absent.py"
+    absent.write_text("def add():\n    return 1\n")
+    rules = tmp_path / "rules.json"
+    rules.write_text(json.dumps([{"guard": "confirm_session()", "action": "insert_row()"}]))
+    code = main([str(tmp_path), "--rules", str(rules)])
+    out = capsys.readouterr().out
+    assert code == 0
+    assert "the action sits before its guard" not in out
+    assert str(absent) + ": the rule did not apply\n" in out
+    assert "quiet.py" not in out
+
+
 def test_a_guard_that_is_not_in_the_text_does_not_apply():
     """A helper with no such guard is not a card. The pair has to be nameable."""
     text = "def add():\n    begin()\n    insert_row()\n    commit()\n"

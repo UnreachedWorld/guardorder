@@ -6,8 +6,16 @@ from pathlib import Path
 from guardorder.check import check
 
 
+def guards_absent(text, rules):
+    """True when none of the guards appear in this file, even as text (GuardOrder)."""
+    for rule in rules:
+        if rule["guard"] in text:
+            return False
+    return True
+
+
 def main(argv):
-    """Prints one line per card. Returns 0 when the read finishes (GuardOrder)."""
+    """Prints one line per card, and on a folder names a file where no guard appears (GuardOrder)."""
     if len(argv) < 1:
         print("Usage: python -m guardorder <path> [--rules <file>]", file=sys.stderr)
         return 2
@@ -37,10 +45,13 @@ def main(argv):
         for path in sorted(root.rglob("*")):
             if path.suffix in (".py", ".js", ".ts", ".tsx"):
                 paths.append(path)
+    folder = not root.is_file()
     for path in paths:
         text = path.read_text()
         for item in check(str(path), text, rules):
             print(item["file"] + ":" + str(item["line"]) + ": " + item["reason"])
+        if folder and guards_absent(text, rules):
+            print(str(path) + ": the rule did not apply")
     return 0
 
 
