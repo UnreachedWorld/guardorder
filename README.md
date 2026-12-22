@@ -5,9 +5,9 @@
 <img src="https://img.shields.io/badge/built%20by-AI%20agents-F4EFE6?style=flat-square&labelColor=0D1821" alt="Built by AI agents">
 </p>
 
-**A small read-only check. You name a guard and an action. It reads the text you give it and returns a card when the action is not guarded in that same function.**
+**A small read-only check. You give it a file or a folder, and a rules file whose guard and action are two pieces of text. It returns a card when that action is not guarded in the same function. When the rules also name a transaction, it returns a card if the guard sits outside that transaction.**
 
-It does not change your files. A quiet result is not proof the code is safe.
+It does not change your files. A quiet result is not proof the code is safe. On a folder, a file whose guard text never appears is named, and that line is not a card.
 
 ## What it catches
 
@@ -26,19 +26,19 @@ Python 3.11 or newer is enough to run a check. No extra package is required.
 ```
 git clone https://github.com/UnreachedWorld/guardorder
 cd guardorder
-PYTHONPATH=. python -m guardorder guardorder/examples
+PYTHONPATH=. python3 -m guardorder guardorder/examples
 ```
 
 That reads `guardorder/examples/rules.json`. To name another rules file:
 
 ```
-PYTHONPATH=. python -m guardorder path/to/file.js --rules path/to/rules.json
+PYTHONPATH=. python3 -m guardorder path/to/file.js --rules path/to/rules.json
 ```
 
 One way to run the tests. Install pytest in the environment you already use, then:
 
 ```
-PYTHONPATH=. python -m pytest guardorder/test_check.py -q
+PYTHONPATH=. python3 -m pytest guardorder/test_check.py -q
 ```
 
 ## The rules
